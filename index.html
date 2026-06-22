@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>画像リサイズ</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="app">
+      <section class="workspace" aria-label="画像リサイズツール">
+        <header class="topbar">
+          <div>
+            <h1>画像リサイズ</h1>
+            <p>スマホ内で画像を縮小して保存できます。</p>
+          </div>
+          <button id="resetButton" class="ghost-button" type="button" disabled>リセット</button>
+        </header>
+
+        <label id="dropZone" class="drop-zone">
+          <input id="fileInput" type="file" accept="image/*">
+          <span class="drop-icon">+</span>
+          <span class="drop-title">画像を選択</span>
+          <span class="drop-copy">JPEG / PNG / WebP などに対応</span>
+        </label>
+
+        <div id="editor" class="editor" hidden>
+          <div class="preview-panel">
+            <canvas id="previewCanvas" aria-label="リサイズ後プレビュー"></canvas>
+            <div class="image-meta">
+              <span id="originalMeta">元画像: -</span>
+              <span id="resultMeta">出力: -</span>
+            </div>
+          </div>
+
+          <form class="controls" id="resizeForm">
+            <div class="control-grid">
+              <label>
+                <span>幅</span>
+                <input id="widthInput" type="number" min="1" max="12000" inputmode="numeric">
+              </label>
+              <label>
+                <span>高さ</span>
+                <input id="heightInput" type="number" min="1" max="12000" inputmode="numeric">
+              </label>
+            </div>
+
+            <label class="check-row">
+              <input id="lockRatioInput" type="checkbox" checked>
+              <span>縦横比を固定</span>
+            </label>
+
+            <div class="preset-row" aria-label="サイズプリセット">
+              <button type="button" data-scale="0.25">25%</button>
+              <button type="button" data-scale="0.5">50%</button>
+              <button type="button" data-scale="0.75">75%</button>
+              <button type="button" data-scale="1">100%</button>
+            </div>
+
+            <label>
+              <span>形式</span>
+              <select id="formatInput">
+                <option value="image/jpeg">JPEG</option>
+                <option value="image/png">PNG</option>
+                <option value="image/webp">WebP</option>
+              </select>
+            </label>
+
+            <label id="qualityControl">
+              <span>品質 <output id="qualityValue">85%</output></span>
+              <input id="qualityInput" type="range" min="40" max="100" value="85">
+            </label>
+
+            <button id="downloadButton" class="primary-button" type="button">リサイズ画像を保存</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
